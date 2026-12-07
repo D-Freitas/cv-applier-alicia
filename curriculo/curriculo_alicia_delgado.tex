@@ -1,0 +1,209 @@
+\documentclass[10pt,a4paper]{article}
+
+% Compila com tectonic (./build.sh) ou pdfLaTeX. Coloque sua foto em
+% "profile.png" na mesma pasta do arquivo .tex; se ela nao existir, o
+% curriculo continua compilando com um placeholder.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,top=0.9cm,bottom=0.9cm,left=1.2cm,right=1.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{paracol}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{ragged2e}
+
+\definecolor{ink}{HTML}{14283F}
+\definecolor{accent}{HTML}{168CF0}
+\definecolor{muted}{HTML}{64718A}
+\definecolor{rulegray}{HTML}{DCE5EF}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\columnsep}{0.75cm}
+\columnratio{0.68}
+\setlength{\emergencystretch}{3em}
+\linespread{0.94}\selectfont
+
+% Titulo de secao (coluna principal): texto + barra accent curta
+\newcommand{\cvsection}[1]{%
+  \vspace{0.2em}%
+  {\large\bfseries\color{ink}#1}\par\vspace{-0.25em}
+  {\color{accent}\rule{2em}{1.4pt}}\par\vspace{0.1em}
+}
+% Titulo da coluna lateral (mais compacto)
+\newcommand{\sidesection}[1]{%
+  \vspace{0.2em}%
+  {\normalsize\bfseries\color{ink}#1}\par\vspace{-0.2em}
+  {\color{accent}\rule{1.5em}{1.2pt}}\par\vspace{0.08em}
+}
+% Experiencia profissional: cargo, empresa, local, periodo, bullets
+\newcommand{\job}[5]{%
+  {\bfseries\color{ink}#1}\par
+  {\small\color{ink}#2\, \textcolor{muted}{\textbullet{}\, #3}}\par
+  {\footnotesize\itshape\color{muted}#4}\par
+  \vspace{0.05em}
+  #5\par\vspace{0.15em}
+}
+% Formacao: titulo, instituicao, periodo
+\newcommand{\education}[3]{%
+  {\bfseries\small\color{ink}#1}\par
+  {\footnotesize\color{ink}#2}\par
+  {\footnotesize\itshape\color{muted}#3}\par\vspace{0.1em}
+}
+% Item de habilidade (coluna lateral) com bullet accent
+\newcommand{\skill}[1]{%
+  \textcolor{accent}{\textbullet}\, \small #1\par\vspace{0.05em}
+}
+\newenvironment{cvitems}{%
+  \begin{itemize}[leftmargin=1em,label=\textcolor{accent}{\textbullet},
+                 itemsep=0.02em,topsep=0.05em,parsep=0pt]
+}{\end{itemize}}
+
+\begin{document}
+\color{ink}
+\RaggedRight
+
+% ============== Cabecalho ==============
+\noindent\begin{minipage}[c]{1.55cm}
+  \IfFileExists{profile.png}{%
+    \begin{tikzpicture}
+      \clip[rounded corners=3pt] (0,0) rectangle (1.5,1.5);
+      \node[inner sep=0pt] at (0.75,0.75)
+        {\includegraphics[width=1.5cm,height=1.5cm,keepaspectratio]{profile.png}};
+    \end{tikzpicture}%
+  }{%
+    \fbox{\parbox[c][1.4cm][c]{1.4cm}{\centering\small Foto}}
+  }
+\end{minipage}\hspace{0.35cm}%
+\begin{minipage}[c]{\dimexpr\textwidth-2cm\relax}
+  {\fontsize{22}{26}\selectfont\bfseries\color{ink}Alícia Delgado}\par\vspace{0.05em}
+  {\color{accent}\bfseries\footnotesize
+    Suporte Técnico N1/N2 \textbullet{} Infraestrutura \textbullet{} Automação}\par\vspace{0.1em}
+  {\footnotesize\color{muted}%
+    Juiz de Fora, MG \textbullet{} (32) 99123-2730 \textbullet{}
+    \href{mailto:aliciajf1215@yahoo.com.br}{aliciajf1215@yahoo.com.br}}
+\end{minipage}
+
+\vspace{0.15em}
+\noindent{\color{rulegray}\rule{\linewidth}{0.6pt}}
+\vspace{0.2em}
+
+\begin{paracol}{2}
+
+% ============== Coluna principal ==============
+\cvsection{Resumo Profissional}
+Profissional de Suporte Técnico com experiência em atendimento N1/N2, diagnóstico e resolução de incidentes sistêmicos e de hardware, administração de VPN e acessos, e atuação em fila nacional de chamados sob políticas de LGPD. Vivência complementar em desenvolvimento Full Stack, automação e integrações, ampliando a leitura dos problemas e a entrega de soluções definitivas ao usuário.
+
+\cvsection{Experiência Profissional}
+
+\job
+  {Engenheira de Software / Desenvolvedora Full Stack}
+  {Moou Marketing Criativo}
+  {Remoto}
+  {Nov/2023 --- Jul/2026}
+  {%
+    \begin{cvitems}
+      \item Levantamento de requisitos, prototipação no Figma e entrega de sites e aplicações em todo o ciclo do projeto.
+      \item Desenvolvimento frontend e backend com React.js, Node.js e Python, integrando bancos relacionais e não relacionais.
+      \item Interfaces responsivas com foco em UX, SEO e alinhamento às necessidades do negócio.
+    \end{cvitems}
+  }
+
+\job
+  {Estagiária de Suporte Técnico}
+  {Brasil Center Comunicações}
+  {Juiz de Fora, MG}
+  {Mar/2025 --- Fev/2026}
+  {%
+    \begin{cvitems}
+      \item Suporte presencial e remoto (texto, voz e vídeo), rondas diárias e atendimento a chamados massivos.
+      \item Diagnóstico e resolução de incidentes sistêmicos e de hardware em ambiente corporativo, cumprindo prazos e políticas internas.
+      \item Administração de VPN, controle de acessos e gestão de senhas em conformidade com a LGPD.
+      \item Atendimento a colaboradores de todo o Brasil via fila nacional unificada e apoio à mentoria de aprendizes.
+    \end{cvitems}
+  }
+
+\job
+  {Engenheira de Automações e Prompter de IA}
+  {Digienge}
+  {Juiz de Fora, MG}
+  {Dez/2024 --- Nov/2025}
+  {%
+    \begin{cvitems}
+      \item Levantamento de requisitos e desenho de fluxos lógicos para chatbots integrados a diferentes LLMs.
+      \item Engenharia de prompts e refinamento contínuo dos fluxos para respostas contextualizadas a cada negócio.
+      \item Implementação de melhorias e novas funcionalidades conforme as demandas dos projetos.
+    \end{cvitems}
+  }
+
+\job
+  {Analista de Tecnologia da Informação}
+  {Creative Games Studio LLC}
+  {Juiz de Fora, MG}
+  {Jan/2023 --- Dez/2024}
+  {%
+    \begin{cvitems}
+      \item Primeira profissional responsável pela área de TI: estruturação de processos, sistemas, infraestrutura e suporte N1/N2.
+      \item Gestão de infraestrutura, estações de trabalho, salas de videoconferência e otimização de custos de hardware e software.
+      \item Administração de hospedagem, bancos e DevOps, com integrações com parceiros da América do Norte, Europa e Ásia.
+      \item Implementação de métodos de pagamento em múltiplas plataformas e frontend Vue.js (autenticação, geolocalização, biblioteca de conteúdos e recompensas).
+    \end{cvitems}
+  }
+
+\cvsection{Educação}
+\education{Tecnologia da Informação (CST)}
+          {Universidade Federal de Mato Grosso do Sul}
+          {Fev/2024 --- Dez/2026}
+\education{Bacharelado em Sistemas de Informação}
+          {Universidade Federal de Juiz de Fora}
+          {Out/2021 --- Dez/2023}
+\education{Inglês Intermediário (B1)}
+          {Associação Cultural Brasil-Estados Unidos (ACBEU)}
+          {Jan/2017 --- Dez/2020}
+
+% ============== Coluna lateral ==============
+\switchcolumn
+
+\sidesection{Contato}
+{\footnotesize
+Juiz de Fora, MG\par
+CEP 36010-040\par
+Brasil\par
+(32) 99123-2730\par
+\href{mailto:aliciajf1215@yahoo.com.br}{aliciajf1215@yahoo.com.br}\par
+\href{https://www.linkedin.com/in/alicia-delgado23/}{linkedin.com/in/alicia-delgado23}\par
+\href{https://github.com/aliciadelg23}{github.com/aliciadelg23}
+}
+
+\sidesection{Suporte \& Infraestrutura}
+\skill{Suporte Técnico N1/N2}
+\skill{Atendimento remoto e presencial}
+\skill{Troubleshooting de hardware e software}
+\skill{Gestão de chamados e incidentes}
+\skill{VPN e controle de acessos}
+\skill{Estações de trabalho e videoconferência}
+\skill{LGPD e segurança da informação}
+\skill{Linux}
+
+\sidesection{Desenvolvimento \& Dados}
+\skill{JavaScript, TypeScript, Python, PHP, SOLID, Clean Architecture}
+\skill{React.js, Vue.js, Node.js, WordPress}
+\skill{APIs REST e integração de sistemas}
+\skill{PostgreSQL, MySQL, MongoDB}
+\skill{AWS, Docker, CI/CD}
+\skill{Automação, chatbots, LLMs e prompts}
+\skill{Figma, UX, SEO}
+
+\sidesection{Idiomas}
+{\footnotesize
+Português\, \textcolor{muted}{---\, nativo}\par\vspace{0.05em}
+Inglês\, \textcolor{muted}{---\, intermediário (B1)}}
+
+\end{paracol}
+\end{document}
