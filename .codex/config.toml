@@ -1,0 +1,15 @@
+# Configuração local do projeto para o Codex CLI.
+# Documentação: https://learn.chatgpt.com/docs/config-file/config-reference
+#
+# Este arquivo só é lido quando o projeto estiver marcado como "trusted"
+# no config global do usuário (~/.codex/config.toml):
+#
+# [projects."/Users/davi/www/agents/cv-applier/alicia"]
+# trust_level = "trusted"
+
+[skills.bundled]
+# Mantém as skills embutidas do Codex disponíveis (skill-creator etc).
+enabled = true
+
+# As skills locais em .agents/skills/ são descobertas automaticamente
+# pelo Codex sem necessidade de registro explícito.
