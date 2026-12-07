@@ -1,0 +1,138 @@
+\documentclass[10pt,a4paper]{article}
+
+% Compilação: tectonic -X compile professional_<lang>.tex
+% Variáveis são substituídas pelo script build_resume.py; placeholders
+% têm o formato <<<CHAVE>>> para evitar colisão com a sintaxe do LaTeX.
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,top=0.9cm,bottom=0.9cm,left=1.2cm,right=1.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{paracol}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{ragged2e}
+
+\definecolor{ink}{HTML}{14283F}
+\definecolor{accent}{HTML}{168CF0}
+\definecolor{muted}{HTML}{64718A}
+\definecolor{rulegray}{HTML}{DCE5EF}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\columnsep}{0.75cm}
+\columnratio{0.68}
+\setlength{\emergencystretch}{3em}
+\linespread{0.94}\selectfont
+
+% Título de seção da coluna principal.
+\newcommand{\cvsection}[1]{%
+  \vspace{0.2em}%
+  {\large\bfseries\color{ink}#1}\par\vspace{-0.25em}
+  {\color{accent}\rule{2em}{1.4pt}}\par\vspace{0.1em}
+}
+
+% Título de seção da coluna lateral.
+\newcommand{\sidesection}[1]{%
+  \vspace{0.2em}%
+  {\normalsize\bfseries\color{ink}#1}\par\vspace{-0.2em}
+  {\color{accent}\rule{1.5em}{1.2pt}}\par\vspace{0.08em}
+}
+
+% Experiência: cargo, empresa, local, período, corpo com bullets.
+\newcommand{\job}[5]{%
+  {\bfseries\color{ink}#1}\par
+  {\small\color{ink}#2\, \textcolor{muted}{\textbullet{}\, #3}}\par
+  {\footnotesize\itshape\color{muted}#4}\par
+  \vspace{0.05em}
+  #5\par\vspace{0.15em}
+}
+
+% Formação: título, instituição, período.
+\newcommand{\education}[3]{%
+  {\bfseries\small\color{ink}#1}\par
+  {\footnotesize\color{ink}#2}\par
+  {\footnotesize\itshape\color{muted}#3}\par\vspace{0.1em}
+}
+
+% Item de habilidade na coluna lateral.
+\newcommand{\skill}[1]{%
+  \textcolor{accent}{\textbullet}\, \small #1\par\vspace{0.05em}
+}
+
+% Grupo de habilidades: gera título e expande itens.
+\newcommand{\skillgroup}[2]{%
+  \sidesection{#1}
+  #2
+}
+
+\newenvironment{cvitems}{%
+  \begin{itemize}[leftmargin=1em,label=\textcolor{accent}{\textbullet},
+                 itemsep=0.02em,topsep=0.05em,parsep=0pt]
+}{\end{itemize}}
+
+\begin{document}
+\color{ink}
+\RaggedRight
+
+% ============== Cabeçalho ==============
+\noindent\begin{minipage}[c]{1.55cm}
+  \IfFileExists{<<<PHOTO_FILENAME>>>}{%
+    \begin{tikzpicture}
+      \clip[rounded corners=3pt] (0,0) rectangle (1.5,1.5);
+      \node[inner sep=0pt] at (0.75,0.75)
+        {\includegraphics[width=1.5cm,height=1.5cm,keepaspectratio]{<<<PHOTO_FILENAME>>>}};
+    \end{tikzpicture}%
+  }{%
+    \fbox{\parbox[c][1.4cm][c]{1.4cm}{\centering\small Foto}}
+  }
+\end{minipage}\hspace{0.35cm}%
+\begin{minipage}[c]{\dimexpr\textwidth-2cm\relax}
+  {\fontsize{22}{26}\selectfont\bfseries\color{ink}<<<NAME>>>}\par\vspace{0.05em}
+  {\color{accent}\bfseries\footnotesize
+    <<<HEADLINE>>>}\par\vspace{0.1em}
+  {\footnotesize\color{muted}%
+    <<<LOCATION_SHORT>>> \textbullet{} <<<PHONE>>> \textbullet{}
+    \href{mailto:<<<EMAIL>>>}{<<<EMAIL>>>}}
+\end{minipage}
+
+\vspace{0.15em}
+\noindent{\color{rulegray}\rule{\linewidth}{0.6pt}}
+\vspace{0.2em}
+
+\begin{paracol}{2}
+
+% ============== Coluna principal ==============
+\cvsection{<<<LABEL_SUMMARY>>>}
+<<<SUMMARY>>>
+
+\cvsection{<<<LABEL_EXPERIENCE>>>}
+
+<<<EXPERIENCE_BLOCKS>>>
+
+\cvsection{<<<LABEL_EDUCATION>>>}
+<<<EDUCATION_BLOCKS>>>
+
+% ============== Coluna lateral ==============
+\switchcolumn
+
+\sidesection{<<<LABEL_CONTACT>>>}
+{\footnotesize
+<<<CONTACT_BLOCK>>>
+}
+
+<<<SKILL_BLOCKS>>>
+
+\sidesection{<<<LABEL_LANGUAGES>>>}
+{\footnotesize
+<<<LANGUAGES_BLOCK>>>
+}
+
+\end{paracol}
+\end{document}
