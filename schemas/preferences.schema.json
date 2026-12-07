@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cv-applier.local/schemas/preferences.schema.json",
+  "title": "Candidate Preferences",
+  "description": "Preferências de busca e candidatura do candidato.",
+  "type": "object",
+  "required": [
+    "target_roles",
+    "seniority",
+    "work_modes",
+    "employment_types",
+    "allowed_locations",
+    "platforms",
+    "minimum_match_score",
+    "daily_application_limit",
+    "operation_mode"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "target_roles": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" },
+      "description": "Cargos pretendidos (em PT, EN ou ambos conforme mercado)."
+    },
+    "seniority": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "internship",
+          "trainee",
+          "junior",
+          "mid",
+          "senior",
+          "staff",
+          "principal",
+          "lead",
+          "manager",
+          "director"
+        ]
+      }
+    },
+    "salary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "minimum_monthly": { "type": "number", "minimum": 0 },
+        "desired_monthly": { "type": "number", "minimum": 0 },
+        "accept_hourly": { "type": "boolean" }
+      }
+    },
+    "work_modes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": ["remote", "hybrid", "onsite"]
+      }
+    },
+    "employment_types": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": ["clt", "pj", "freelance", "contract", "internship", "temporary"]
+      }
+    },
+    "allowed_locations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["city"],
+        "additionalProperties": false,
+        "properties": {
+          "city": { "type": "string" },
+          "state": { "type": "string" },
+          "country": { "type": "string" }
+        }
+      }
+    },
+    "excluded_companies": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "platforms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "linkedin",
+          "indeed",
+          "gupy",
+          "greenhouse",
+          "lever",
+          "glassdoor",
+          "company-career-page",
+          "vagas-com",
+          "programathor",
+          "trampos-co"
+        ]
+      }
+    },
+    "minimum_match_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Score mínimo de compatibilidade exigido para candidatura automática."
+    },
+    "daily_application_limit": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "operation_mode": {
+      "type": "string",
+      "enum": ["discovery", "draft", "supervised", "autonomous"],
+      "description": "Modo de operação autorizado para este candidato."
+    },
+    "autonomous_requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Critérios adicionais exigidos para candidatura em modo autonomous.",
+      "properties": {
+        "require_salary_disclosed": { "type": "boolean" },
+        "require_remote": { "type": "boolean" },
+        "require_platform_verified": { "type": "boolean" },
+        "max_screening_questions": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "languages_required": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["language", "minimum_cefr"],
+        "additionalProperties": false,
+        "properties": {
+          "language": { "type": "string" },
+          "minimum_cefr": {
+            "type": "string",
+            "enum": ["A1", "A2", "B1", "B2", "C1", "C2", "native"]
+          }
+        }
+      }
+    }
+  }
+}
