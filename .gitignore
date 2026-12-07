@@ -1,0 +1,44 @@
+# Dados pessoais dos candidatos (nunca versionar)
+candidates/*/profile.json
+candidates/*/preferences.json
+candidates/*/screening-answers.json
+candidates/*/resume/*.pdf
+candidates/*/resume/*.tex
+candidates/*/resume/*.png
+candidates/*/resume/*.jpg
+candidates/*/resume/*.jpeg
+
+# Dados temporários e saídas de execução
+data/
+reports/
+*.log
+
+# Credenciais e segredos
+.env
+.env.*
+!.env.example
+secrets.json
+*.key
+*.pem
+
+# Artefatos de compilação LaTeX
+*.aux
+*.out
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+
+# Caches diversos
+__pycache__/
+*.pyc
+.cache/
+.DS_Store
+node_modules/
+
+# Backup antigo
+curriculo/
