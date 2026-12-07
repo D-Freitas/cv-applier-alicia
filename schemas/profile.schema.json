@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cv-applier.local/schemas/profile.schema.json",
+  "title": "Candidate Profile",
+  "description": "Perfil profissional estruturado de um candidato.",
+  "type": "object",
+  "required": [
+    "slug",
+    "personal",
+    "headline",
+    "summary",
+    "experience",
+    "education",
+    "skills",
+    "languages"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*[a-z0-9]$",
+      "description": "Identificador kebab-case único do candidato."
+    },
+    "personal": {
+      "type": "object",
+      "required": ["full_name", "email", "phone", "location"],
+      "additionalProperties": false,
+      "properties": {
+        "full_name": { "type": "string", "minLength": 1 },
+        "preferred_name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string", "minLength": 1 },
+        "location": {
+          "type": "object",
+          "required": ["city", "country"],
+          "additionalProperties": false,
+          "properties": {
+            "city": { "type": "string" },
+            "state": { "type": "string" },
+            "country": { "type": "string" },
+            "postal_code": { "type": "string" }
+          }
+        },
+        "nationality": { "type": "string" },
+        "birth_date": { "type": "string", "format": "date" }
+      }
+    },
+    "headline": {
+      "type": "object",
+      "required": ["pt", "en"],
+      "additionalProperties": false,
+      "properties": {
+        "pt": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["pt", "en"],
+      "additionalProperties": false,
+      "properties": {
+        "pt": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 }
+      }
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "linkedin": { "type": "string", "format": "uri" },
+        "github": { "type": "string", "format": "uri" },
+        "gitlab": { "type": "string", "format": "uri" },
+        "portfolio": { "type": "string", "format": "uri" },
+        "website": { "type": "string", "format": "uri" },
+        "x": { "type": "string", "format": "uri" }
+      }
+    },
+    "experience": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "company", "location", "start_date", "bullets"],
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "object",
+            "required": ["pt", "en"],
+            "additionalProperties": false,
+            "properties": {
+              "pt": { "type": "string", "minLength": 1 },
+              "en": { "type": "string", "minLength": 1 }
+            }
+          },
+          "company": { "type": "string", "minLength": 1 },
+          "location": { "type": "string" },
+          "start_date": { "type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$" },
+          "end_date": {
+            "oneOf": [
+              { "type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$" },
+              { "type": "string", "const": "present" }
+            ]
+          },
+          "bullets": {
+            "type": "object",
+            "required": ["pt", "en"],
+            "additionalProperties": false,
+            "properties": {
+              "pt": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "en": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["degree", "institution", "start_date"],
+        "additionalProperties": false,
+        "properties": {
+          "degree": {
+            "type": "object",
+            "required": ["pt", "en"],
+            "additionalProperties": false,
+            "properties": {
+              "pt": { "type": "string", "minLength": 1 },
+              "en": { "type": "string", "minLength": 1 }
+            }
+          },
+          "institution": { "type": "string", "minLength": 1 },
+          "start_date": { "type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$" },
+          "end_date": {
+            "oneOf": [
+              { "type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$" },
+              { "type": "string", "const": "present" }
+            ]
+          }
+        }
+      }
+    },
+    "certifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "issuer", "issued"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "issuer": { "type": "string" },
+          "issued": { "type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$" },
+          "expires": { "type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$" },
+          "credential_url": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "skills": {
+      "type": "object",
+      "required": ["groups"],
+      "additionalProperties": false,
+      "properties": {
+        "groups": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "items"],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "object",
+                "required": ["pt", "en"],
+                "additionalProperties": false,
+                "properties": {
+                  "pt": { "type": "string", "minLength": 1 },
+                  "en": { "type": "string", "minLength": 1 }
+                }
+              },
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "languages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "level"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "object",
+            "required": ["pt", "en"],
+            "additionalProperties": false,
+            "properties": {
+              "pt": { "type": "string" },
+              "en": { "type": "string" }
+            }
+          },
+          "level": {
+            "type": "object",
+            "required": ["pt", "en"],
+            "additionalProperties": false,
+            "properties": {
+              "pt": { "type": "string" },
+              "en": { "type": "string" }
+            }
+          },
+          "cefr": {
+            "type": "string",
+            "enum": ["A1", "A2", "B1", "B2", "C1", "C2", "native"]
+          }
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "description": {
+            "type": "object",
+            "required": ["pt", "en"],
+            "additionalProperties": false,
+            "properties": {
+              "pt": { "type": "string" },
+              "en": { "type": "string" }
+            }
+          },
+          "url": { "type": "string", "format": "uri" },
+          "technologies": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "photo": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "filename": { "type": "string" },
+        "use_in_templates": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}
