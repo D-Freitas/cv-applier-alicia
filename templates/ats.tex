@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper]{article}
+
+% Template ATS: coluna única, sem fotografia, foco em legibilidade
+% por parsers automáticos de currículo. Compilado por build_resume.py.
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,top=1.5cm,bottom=1.5cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\definecolor{ink}{HTML}{14283F}
+\definecolor{accent}{HTML}{14283F}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.25em}
+
+\newcommand{\cvsection}[1]{%
+  \vspace{0.45em}%
+  \noindent{\large\bfseries\color{ink}\MakeUppercase{#1}}\par
+  \noindent{\color{ink}\rule{\linewidth}{0.4pt}}\par\vspace{0.2em}
+}
+
+% Experiência: cargo, empresa, local, período, corpo com bullets.
+\newcommand{\job}[5]{%
+  \noindent{\bfseries #1}\par
+  \noindent #2 \textbar{} #3 \textbar{} \textit{#4}\par
+  \vspace{0.1em}
+  #5\par\vspace{0.3em}
+}
+
+\newcommand{\education}[3]{%
+  \noindent{\bfseries #1} \textbar{} #2 \textbar{} \textit{#3}\par\vspace{0.1em}
+}
+
+% No ATS, o grupo de habilidades é uma linha inline: Nome: item1, item2...
+\newcommand{\skillgroup}[2]{%
+  \noindent{\bfseries #1:} #2\par\vspace{0.15em}
+}
+
+\newenvironment{cvitems}{%
+  \begin{itemize}[leftmargin=1.2em,itemsep=0.1em,topsep=0.1em,parsep=0pt]
+}{\end{itemize}}
+
+\begin{document}
+
+{\LARGE\bfseries\color{ink}<<<NAME>>>}\par\vspace{0.1em}
+{\color{ink}<<<HEADLINE>>>}\par\vspace{0.2em}
+<<<CONTACT_LINE>>>\par\vspace{0.3em}
+
+\cvsection{<<<LABEL_SUMMARY>>>}
+<<<SUMMARY>>>
+
+\cvsection{<<<LABEL_EXPERIENCE>>>}
+<<<EXPERIENCE_BLOCKS>>>
+
+\cvsection{<<<LABEL_EDUCATION>>>}
+<<<EDUCATION_BLOCKS>>>
+
+\cvsection{<<<LABEL_SKILLS>>>}
+<<<SKILL_BLOCKS>>>
+
+\cvsection{<<<LABEL_LANGUAGES>>>}
+<<<LANGUAGES_BLOCK>>>
+
+\end{document}
